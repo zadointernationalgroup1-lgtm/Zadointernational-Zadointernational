@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>زيد أحمد الهاجري | ZAID AHMED ALHAJRI</title>
+  <style>
+    :root {
+      --bg-dark: #110e09;
+      --bg-card: #1a150f;
+      --bg-card-soft: #231c14;
+      --gold: #d2ab67;
+      --gold-light: #e8cb92;
+      --gold-border: rgba(210, 171, 103, 0.28);
+      --text-main: #f4efe6;
+      --text-muted: #c2b6a3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.85;
+      padding: 24px 16px 56px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand-tag {
+      color: var(--gold);
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-border);
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #110e09;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--bg-card-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 4px;
+    }
+
+    .name-en-sub {
+      color: var(--gold);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .roles-hero {
+      color: var(--text-main);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    .roles-hero span {
+      display: block;
+      color: var(--gold-light);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .media-box {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .media-box img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .media-box.logo-box img {
+      object-fit: contain;
+      background-color: #292117;
+      padding: 8px;
+    }
+
+    .media-caption {
+      font-size: 0.92rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .bio-paragraph {
+      font-size: 1.03rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .bio-paragraph:last-child {
+      margin-bottom: 0;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .two-col-grid .card {
+      margin-bottom: 0;
+    }
+
+    .styled-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .styled-list li {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .list-num {
+      color: var(--gold);
+      font-weight: 700;
+      min-width: 22px;
+    }
+
+    .vision-banner {
+      background: linear-gradient(145deg, #211a12, #16110b);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+
+    .vision-banner h2 {
+      margin-bottom: 12px;
+    }
+
+    .vision-banner p {
+      font-size: 1.05rem;
+      color: var(--gold-light);
+    }
+
+    .companies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .company-card {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .company-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: rgba(210, 171, 103, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .company-name {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .company-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--gold-border);
+    }
+
+    .footer-name {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .footer-motto {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand-tag">ZADO INTERNATIONAL GROUP</div>
+      <div class="lang-switcher" aria-label="Language Switcher">
+        <button class="lang-btn active" onclick="setLang('ar', this)">العربية</button>
+        <button class="lang-btn" onclick="setLang('en', this)">English</button>
+        <button class="lang-btn" onclick="setLang('fr', this)">Français</button>
+      </div>
+    </div>
+
+    <!-- بطاقة التعريف والصور -->
+    <section class="card">
+      <div class="badge" id="badge-text">Businessman | Entrepreneur | Strategic Business Leader</div>
+      <h1 id="name-heading">زيد أحمد الهاجري</h1>
+      <div class="name-en-sub" id="name-sub">ZAID AHMED ALHAJRI</div>
+      <div class="roles-hero" id="roles-hero">
+        <span>مؤسس ومالك مجموعة زادو العالمية</span>
+        <span>نائب رئيس مجموعة HAG</span>
+      </div>
+
+      <div class="media-grid">
+        <div class="media-box">
+          <img src="owner.jpg" alt="زيد أحمد الهاجري" />
+          <div class="media-caption" id="cap-portrait">زيد أحمد الهاجري</div>
+        </div>
+        <div class="media-box logo-box">
+          <img src="logo.jpg" alt="شعار مجموعة زادو العالمية" />
+          <div class="media-caption" id="cap-logo">شعار مجموعة زادو العالمية</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- النبذة التنفيذية -->
+    <section class="card">
+      <h2 id="exec-heading">النبذة التنفيذية</h2>
+      <p class="bio-paragraph" id="exec-p1">
+        زيد أحمد الهاجري، رجل أعمال ورائد أعمال، يمتلك رؤية استراتيجية في تأسيس وتطوير الأعمال وتنمية الفرص التجارية والاستثمارية وبناء الشراكات الاستراتيجية.
+      </p>
+      <p class="bio-paragraph" id="exec-p2">
+        يشغل منصب مؤسس ومالك مجموعة زادو العالمية، ونائب رئيس مجموعة HAG، مع اهتمام بتطوير الاستثمارات العقارية وتوسيع الأنشطة التجارية وبناء كيانات اقتصادية متعددة المجالات.
+      </p>
+    </section>
+
+    <!-- المناصب القيادية ومجالات أعمال المجموعة -->
+    <div class="two-col-grid">
+      <section class="card">
+        <h2 id="pos-heading">المناصب القيادية</h2>
+        <ul class="styled-list" id="pos-list">
+          <li><span class="list-num">•</span><span>مؤسس ومالك مجموعة زادو العالمية.</span></li>
+          <li><span class="list-num">•</span><span>نائب رئيس مجموعة HAG.</span></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 id="act-heading">مجالات أعمال مجموعة زادو العالمية</h2>
+        <ul class="styled-list" id="act-list">
+          <li><span class="list-num">1.</span><span>العقارات والاستثمار والتطوير العقاري.</span></li>
+          <li><span class="list-num">2.</span><span>المقاولات والمشاريع الإنشائية.</span></li>
+          <li><span class="list-num">3.</span><span>السفر والسياحة.</span></li>
+          <li><span class="list-num">4.</span><span>الخدمات الدولية.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- مجالات الاهتمام المهني -->
+    <section class="card">
+      <h2 id="focus-heading">مجالات الاهتمام المهني</h2>
+      <ul class="styled-list" id="focus-list">
+        <li><span class="list-num">•</span><span>الاستثمار والتطوير العقاري.</span></li>
+        <li><span class="list-num">•</span><span>تطوير الأعمال والإدارة الاستراتيجية.</span></li>
+        <li><span class="list-num">•</span><span>المقاولات والمشاريع الإنشائية.</span></li>
+        <li><span class="list-num">•</span><span>بناء الشراكات التجارية الدولية.</span></li>
+        <li><span class="list-num">•</span><span>تطوير العلامات التجارية.</span></li>
+        <li><span class="list-num">•</span><span>التوسع في الأسواق الاستثمارية والتجارية.</span></li>
+      </ul>
+    </section>
+
+    <!-- الرؤية -->
+    <section class="vision-banner">
+      <h2 id="vision-heading">الرؤية</h2>
+      <p id="vision-text">
+        بناء مؤسسات تجارية واستثمارية مستدامة، وتطوير فرص اقتصادية ذات قيمة طويلة الأمد، وتعزيز الحضور في الأسواق الدولية من خلال الابتكار والشراكات الاستراتيجية.
+      </p>
+    </section>
+
+    <!-- الشركات التابعة تحت العلامة -->
+    <section class="card">
+      <h2 id="companies-heading">الشركات التابعة تحت العلامة</h2>
+      <div class="companies-grid">
+        <div class="company-card">
+          <span class="company-tag" id="c1-tag">المقاولات والمشاريع الإنشائية</span>
+          <div class="company-name" id="c1-name">شركة التشييد للمقاولات</div>
+          <div class="company-desc" id="c1-desc">
+            ذراع المجموعة في قطاع المقاولات العامة وأعمال البناء والتشييد، وتنفيذ المشاريع الإنشائية وفق أعلى معايير الجودة والانضباط الهندسي.
+          </div>
+        </div>
+
+        <div class="company-card">
+          <span class="company-tag" id="c2-tag">الأنظمة الصناعية والهيدروليكية</span>
+          <div class="company-name" id="c2-name">شركة عين المدينة الكندية للهيدروليك</div>
+          <div class="company-desc" id="c2-desc">
+            متخصصة في الأنظمة الهيدروليكية والمعدات الصناعية وحلول الصيانة والتجهيز الفني للقطاعات التشغيلية والصناعية في كندا والأسواق الدولية.
+          </div>
+        </div>
+
+        <div class="company-card">
+          <span class="company-tag" id="c3-tag">السفر والخدمات الدولية</span>
+          <div class="company-name" id="c3-name">زادو للسفر الدولي</div>
+          <div class="company-desc" id="c3-desc">
+            تقديم حلول السفر والسياحة والتنسيق اللوجستي والخدمات الدولية للأفراد والشركات بين الأسواق الإقليمية والدولية.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-name">ZAID AHMED ALHAJRI</div>
+      <div class="footer-motto">Building Businesses. Creating Opportunities. Shaping the Future.</div>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {
+      ar: {
+        dir: "rtl",
+        lang: "ar",
+        title: "زيد أحمد الهاجري | ZAID AHMED ALHAJRI",
+        name: "زيد أحمد الهاجري",
+        nameSub: "ZAID AHMED ALHAJRI",
+        rolesHero: [
+          "مؤسس ومالك مجموعة زادو العالمية",
+          "نائب رئيس مجموعة HAG"
+        ],
+        capPortrait: "زيد أحمد الهاجري",
+        capLogo: "شعار مجموعة زادو العالمية",
+        execHeading: "النبذة التنفيذية",
+        execP1:
+          "زيد أحمد الهاجري، رجل أعمال ورائد أعمال، يمتلك رؤية استراتيجية في تأسيس وتطوير الأعمال وتنمية الفرص التجارية والاستثمارية وبناء الشراكات الاستراتيجية.",
+        execP2:
+          "يشغل منصب مؤسس ومالك مجموعة زادو العالمية، ونائب رئيس مجموعة HAG، مع اهتمام بتطوير الاستثمارات العقارية وتوسيع الأنشطة التجارية وبناء كيانات اقتصادية متعددة المجالات.",
+        posHeading: "المناصب القيادية",
+        posItems: [
+          "مؤسس ومالك مجموعة زادو العالمية.",
+          "نائب رئيس مجموعة HAG."
+        ],
+        actHeading: "مجالات أعمال مجموعة زادو العالمية",
+        actItems: [
+          "العقارات والاستثمار والتطوير العقاري.",
+          "المقاولات والمشاريع الإنشائية.",
+          "السفر والسياحة.",
+          "الخدمات الدولية."
+        ],
+        focusHeading: "مجالات الاهتمام المهني",
+        focusItems: [
+          "الاستثمار والتطوير العقاري.",
+          "تطوير الأعمال والإدارة الاستراتيجية.",
+          "المقاولات والمشاريع الإنشائية.",
+          "بناء الشراكات التجارية الدولية.",
+          "تطوير العلامات التجارية.",
+          "التوسع في الأسواق الاستثمارية والتجارية."
+        ],
+        visionHeading: "الرؤية",
+        visionText:
+          "بناء مؤسسات تجارية واستثمارية مستدامة، وتطوير فرص اقتصادية ذات قيمة طويلة الأمد، وتعزيز الحضور في الأسواق الدولية من خلال الابتكار والشراكات الاستراتيجية.",
+        companiesHeading: "الشركات التابعة تحت العلامة",
+        c1Tag: "المقاولات والمشاريع الإنشائية",
+        c1Name: "شركة التشييد للمقاولات",
+        c1Desc:
+          "ذراع المجموعة في قطاع المقاولات العامة وأعمال البناء والتشييد، وتنفيذ المشاريع الإنشائية وفق أعلى معايير الجودة والانضباط الهندسي.",
+        c2Tag: "الأنظمة الصناعية والهيدروليكية",
+        c2Name: "شركة عين المدينة الكندية للهيدروليك",
+        c2Desc:
+          "متخصصة في الأنظمة الهيدروليكية والمعدات الصناعية وحلول الصيانة والتجهيز الفني للقطاعات التشغيلية والصناعية في كندا والأسواق الدولية.",
+        c3Tag: "السفر والخدمات الدولية",
+        c3Name: "زادو للسفر الدولي",
+        c3Desc:
+          "تقديم حلول السفر والسياحة والتنسيق اللوجستي والخدمات الدولية للأفراد والشركات بين الأسواق الإقليمية والدولية."
+      },
+      en: {
+        dir: "ltr",
+        lang: "en",
+        title: "Zaid Ahmed Alhajri | ZADO International Group",
+        name: "ZAID AHMED ALHAJRI",
+        nameSub: "زيد أحمد الهاجري",
+        rolesHero: [
+          "Founder & Owner – ZADO International Group",
+          "Vice Chairman – HAG Group"
+        ],
+        capPortrait: "Zaid Ahmed Alhajri",
+        capLogo: "ZADO International Group Logo",
+        execHeading: "EXECUTIVE PROFILE",
+        execP1:
+          "Zaid Ahmed Alhajri is an entrepreneur and business leader focused on business establishment and development, investment opportunities, strategic partnerships, and sustainable business growth.",
+        execP2:
+          "He is the Founder and Owner of ZADO International Group and serves as Vice Chairman of HAG Group, with a professional focus on real estate investment, business development, and expanding commercial activities across multiple sectors.",
+        posHeading: "LEADERSHIP POSITIONS",
+        posItems: [
+          "Founder and Owner – ZADO International Group.",
+          "Vice Chairman – HAG Group."
+        ],
+        actHeading: "ZADO INTERNATIONAL GROUP – BUSINESS ACTIVITIES",
+        actItems: [
+          "Real Estate Investment and Development.",
+          "Contracting and Construction Projects.",
+          "Travel and Tourism.",
+          "International Services."
+        ],
+        focusHeading: "PROFESSIONAL AREAS OF FOCUS",
+        focusItems: [
+          "Real Estate Investment and Development.",
+          "Business Development and Strategic Management.",
+          "Contracting and Construction.",
+          "International Business Partnerships.",
+          "Brand Development.",
+          "Commercial and Investment Expansion."
+        ],
+        visionHeading: "VISION",
+        visionText:
+          "To build sustainable business and investment enterprises, develop long-term economic opportunities, and strengthen international market presence through innovation and strategic partnerships.",
+        companiesHeading: "SUBSIDIARIES UNDER THE BRAND",
+        c1Tag: "Contracting & Construction Projects",
+        c1Name: "Al-Tashyeed Contracting Company",
+        c1Desc:
+          "The group's contracting and construction arm, executing building and structural projects in line with rigorous engineering and quality standards.",
+        c2Tag: "Industrial & Hydraulic Systems",
+        c2Name: "Ain Almadinah Canadian Hydraulics",
+        c2Desc:
+          "Specialized in hydraulic systems, industrial equipment, and technical maintenance solutions serving operational sectors in Canada and international markets.",
+        c3Tag: "Travel & International Services",
+        c3Name: "ZADO International Travel",
+        c3Desc:
+          "Delivering international travel solutions, logistics coordination, and cross-border services for individuals and enterprises."
+      },
+      fr: {
+        dir: "ltr",
+        lang: "fr",
+        title: "Zaid Ahmed Alhajri | ZADO International Group",
+        name: "ZAID AHMED ALHAJRI",
+        nameSub: "زيد أحمد الهاجري",
+        rolesHero: [
+          "Fondateur et propriétaire de ZADO International Group",
+          "Vice-président de HAG Group"
+        ],
+        capPortrait: "Zaid Ahmed Alhajri",
+        capLogo: "Logo ZADO International Group",
+        execHeading: "PROFIL EXÉCUTIF",
+        execP1:
+          "Zaid Ahmed Alhajri est entrepreneur et dirigeant d’entreprise. Il s’intéresse à la création et au développement d’entreprises, aux opportunités d’investissement, aux partenariats stratégiques et à la croissance durable des activités commerciales.",
+        execP2:
+          "Il est fondateur et propriétaire de ZADO International Group et occupe le poste de vice-président de HAG Group. Ses domaines d’intérêt comprennent principalement l’investissement immobilier, le développement des affaires et l’expansion des activités commerciales dans plusieurs secteurs.",
+        posHeading: "FONCTIONS DE DIRECTION",
+        posItems: [
+          "Fondateur et propriétaire de ZADO International Group.",
+          "Vice-président de HAG Group."
+        ],
+        actHeading: "ACTIVITÉS DE ZADO INTERNATIONAL GROUP",
+        actItems: [
+          "Investissement et développement immobilier.",
+          "Construction et travaux de bâtiment.",
+          "Voyages et tourisme.",
+          "Services internationaux."
+        ],
+        focusHeading: "DOMAINES D’INTÉRÊT PROFESSIONNEL",
+        focusItems: [
+          "Investissement et développement immobilier.",
+          "Développement des affaires et gestion stratégique.",
+          "Construction et projets de travaux.",
+          "Partenariats commerciaux internationaux.",
+          "Développement de marques.",
+          "Expansion commerciale et investissement."
+        ],
+        visionHeading: "VISION",
+        visionText:
+          "Construire des entreprises commerciales et d’investissement durables, développer des opportunités économiques à long terme et renforcer la présence sur les marchés internationaux grâce à l’innovation et aux partenariats stratégiques.",
+        companiesHeading: "FILIALES SOUS LA MARQUE",
+        c1Tag: "Construction et Travaux de Bâtiment",
+        c1Name: "Société Al-Tashyeed de Construction",
+        c1Desc:
+          "La branche construction et travaux généraux du groupe, dédiée à la réalisation de projets immobiliers et d’infrastructures selon des normes techniques rigoureuses.",
+        c2Tag: "Systèmes Industriels et Hydrauliques",
+        c2Name: "Ain Almadinah Canadian Hydraulics",
+        c2Desc:
+          "Spécialisée dans les systèmes hydrauliques, les équipements industriels et la maintenance technique pour les secteurs opérationnels au Canada et à l’international.",
+        c3Tag: "Voyages et Services Internationaux",
+        c3Name: "ZADO International Travel",
+        c3Desc:
+          "Solutions de voyages et tourisme, coordination logistique et services internationaux reliant les marchés régionaux et internationaux."
+      }
+    };
+
+    function renderList(elementId, items, numbered) {
+      const ul = document.getElementById(elementId);
+      ul.innerHTML = items
+        .map(
+          (item, index) =>
+            `<li><span class="list-num">${numbered ? index + 1 + "." : "•"}</span><span>${item}</span></li>`
+        )
+        .join("");
+    }
+
+    function setLang(langKey, btnEl) {
+      const t = translations[langKey];
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
+
+      document.getElementById("name-heading").textContent = t.name;
+      document.getElementById("name-sub").textContent = t.nameSub;
+      document.getElementById("roles-hero").innerHTML = t.rolesHero
+        .map((role) => `<span>${role}</span>`)
+        .join("");
+
+      document.getElementById("cap-portrait").textContent = t.capPortrait;
+      document.getElementById("cap-logo").textContent = t.capLogo;
+
+      document.getElementById("exec-heading").textContent = t.execHeading;
+      document.getElementById("exec-p1").textContent = t.execP1;
+      document.getElementById("exec-p2").textContent = t.execP2;
+
+      document.getElementById("pos-heading").textContent = t.posHeading;
+      renderList("pos-list", t.posItems, false);
+
+      document.getElementById("act-heading").textContent = t.actHeading;
+      renderList("act-list", t.actItems, true);
+
+      document.getElementById("focus-heading").textContent = t.focusHeading;
+      renderList("focus-list", t.focusItems, false);
+
+      document.getElementById("vision-heading").textContent = t.visionHeading;
+      document.getElementById("vision-text").textContent = t.visionText;
+
+      document.getElementById("companies-heading").textContent = t.companiesHeading;
+      document.getElementById("c1-tag").textContent = t.c1Tag;
+      document.getElementById("c1-name").textContent = t.c1Name;
+      document.getElementById("c1-desc").textContent = t.c1Desc;
+      document.getElementById("c2-tag").textContent = t.c2Tag;
+      document.getElementById("c2-name").textContent = t.c2Name;
+      document.getElementById("c2-desc").textContent = t.c2Desc;
+      document.getElementById("c3-tag").textContent = t.c3Tag;
+      document.getElementById("c3-name").textContent = t.c3Name;
+      document.getElementById("c3-desc").textContent = t.c3Desc;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => btn.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+  </script>
+</body>
+</html>
